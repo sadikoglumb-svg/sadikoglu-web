@@ -45,7 +45,7 @@ const jsonLd = {
   name: FIRMA,
   description: "1965'ten bu yana Kadıköy'de kat karşılığı ve kentsel dönüşüm ile konut inşa ediyoruz.",
   url: SITE_URL,
-  image: `${SITE_URL}/images/hero-bg.webp`,
+  image: `${SITE_URL}/images/projeler/fenerbahce-apt-marti/foto-1.webp`,
   logo: `${SITE_URL}/logo.png`,
   telephone: "+90-533-785-61-61",
   email: EPOSTA,
@@ -74,9 +74,18 @@ export default function AnaSayfa() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* ── GİRİŞ ─────────────────────────────────────────── */}
-      <section className="relative min-h-[640px] md:min-h-[860px] flex items-end overflow-hidden">
-        <Image src="/images/hero-bg.webp" alt="Sadıkoğlu İnşaat, Fenerbahçe" fill priority sizes="100vw" className="object-cover object-[center_75%] md:object-[center_40%]" />
-        <div className="relative w-full bg-dark serit-ust pt-24 md:pt-32 pb-14 md:pb-16">
+      <section className="relative">
+        <div className="relative h-[300px] sm:h-[420px] lg:h-[560px] bg-stone">
+          <Image
+            src="/images/projeler/fenerbahce-apt-marti/foto-1.webp"
+            alt="Martı Konakları, Fenerbahçe"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_35%]"
+          />
+        </div>
+        <div className="relative -mt-8 sm:-mt-16 w-full bg-dark serit-ust pt-16 md:pt-28 pb-14 md:pb-16">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-5">
             <div className="ust-baslik text-gold">Kadıköy · Kat karşılığı · Kentsel dönüşüm</div>
             <h1 className="text-[38px] leading-[1.1] md:text-[64px] md:leading-[1.08] font-light text-white max-w-[900px]">

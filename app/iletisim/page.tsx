@@ -10,7 +10,7 @@ export const metadata = {
     title: "İletişim | Sadıkoğlu İnşaat",
     description: "Binanız için teklif alın: 0533 785 61 61 · info@sadikoglu.com.tr",
     url: "/iletisim",
-    images: [{ url: "/images/hero-bg.webp", alt: "Sadıkoğlu İnşaat, Fenerbahçe" }],
+    images: [{ url: "/images/projeler/fenerbahce-apt-marti/foto-1.webp", alt: "Martı Konakları, Fenerbahçe" }],
   },
 };
 

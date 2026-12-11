@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Sadıkoğlu İnşaat",
     locale: "tr_TR",
-    images: [{ url: "/images/hero-bg.webp", alt: "Sadıkoğlu İnşaat, Fenerbahçe" }],
+    images: [{ url: "/images/projeler/fenerbahce-apt-marti/foto-1.webp", alt: "Martı Konakları, Fenerbahçe" }],
   },
   robots: {
     index: true,
