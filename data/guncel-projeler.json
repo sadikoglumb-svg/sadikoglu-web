@@ -1,60 +1,5 @@
 [
   {
-    "id": "guncel-cinar-goztepe",
-    "ad": "Çınar Apartmanı",
-    "ilce": "Kadıköy",
-    "mahalle": "Göztepe",
-    "adres": "Cezmi Or Sokak No:19",
-    "ada": "151",
-    "parsel": "421",
-    "asama": "İskan Aşamasında",
-    "tahminiTeslim": "Haziran 2026",
-    "bagimsizBolum": 28,
-    "insaatM2": 3800,
-    "aciklama": "Göztepe Mahallesi Cezmi Or Sokak'ta 28 bağımsız bölümlü, modern cephe tasarımlı konut projesi. İnce işler aşamasında tamamlanmak üzere.",
-    "fotograflar": [
-      "/images/projeler/guncel-cinar-goztepe/foto-7.jpg",
-      "/images/projeler/guncel-cinar-goztepe/foto-4.jpg",
-      "/images/projeler/guncel-cinar-goztepe/foto-2.jpg",
-      "/images/projeler/guncel-cinar-goztepe/foto-3.jpg",
-      "/images/projeler/guncel-cinar-goztepe/foto-5.jpg",
-      "/images/projeler/guncel-cinar-goztepe/foto-6.jpg",
-      "/images/projeler/guncel-cinar-goztepe/foto-1.jpg"
-    ],
-    "koordinat": {
-      "lat": 40.9764108,
-      "lng": 29.0561046
-    },
-    "yayinda": true
-  },
-  {
-    "id": "guncel-kosem-fenerbahce",
-    "ad": "Köşem Apartmanı",
-    "ilce": "Kadıköy",
-    "mahalle": "Fenerbahçe",
-    "adres": "Op. Cemil Topuzlu Caddesi No:10",
-    "ada": "89",
-    "parsel": "2956",
-    "asama": "İskan Aşamasında",
-    "tahminiTeslim": "Haziran 2026",
-    "bagimsizBolum": 15,
-    "insaatM2": 3200,
-    "aciklama": "Fenerbahçe Mahallesi'nde Op. Cemil Topuzlu Caddesi üzerinde 15 bağımsız bölümlü prestij konut projesi.",
-    "fotograflar": [
-      "/images/projeler/guncel-kosem-fenerbahce/foto-6.jpg",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-1.jpg",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-2.jpg",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-3.jpg",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-4.jpg",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-5.jpg"
-    ],
-    "koordinat": {
-      "lat": 40.9734206,
-      "lng": 29.0484108
-    },
-    "yayinda": true
-  },
-  {
     "id": "guncel-birlik-egitim",
     "ad": "Birlik Apartmanı",
     "ilce": "Kadıköy",
@@ -62,15 +7,18 @@
     "adres": "Fahrettin Kerim Gökay Caddesi No:147",
     "ada": "143",
     "parsel": "1108",
-    "asama": "Proje Aşamasında",
+    "asama": "Ruhsat aşamasında",
     "tahminiTeslim": "Aralık 2027",
-    "bagimsizBolum": 42,
-    "insaatM2": 4700,
-    "aciklama": "Eğitim Mahallesi Fahrettin Kerim Gökay Caddesi'nde 42 bağımsız bölümlü kapsamlı konut projesi.",
+    "bagimsizBolum": 38,
+    "insaatM2": 3039.6,
+    "aciklama": "Eğitim Mahallesi Fahrettin Kerim Gökay Caddesi'nde 38 bağımsız bölümlü konut projesi: 1-9. katlarda katta 4 adet 2+1 olmak üzere 36 daire (brüt 84,80 m²) ve zemin katta 2 dükkan.",
     "fotograflar": [
-      "/images/projeler/guncel-birlik-egitim/foto-1.jpg",
-      "/images/projeler/guncel-birlik-egitim/foto-2.jpg",
-      "/images/projeler/guncel-birlik-egitim/foto-3.jpg"
+      "/images/projeler/guncel-birlik-egitim/birlik-1-cephe.webp",
+      "/images/projeler/guncel-birlik-egitim/birlik-kat-plani.webp",
+      "/images/projeler/guncel-birlik-egitim/birlik-zemin-kat.webp",
+      "/images/projeler/guncel-birlik-egitim/birlik-3-salon.webp",
+      "/images/projeler/guncel-birlik-egitim/birlik-4-mutfak.webp",
+      "/images/projeler/guncel-birlik-egitim/birlik-5-yatak.webp"
     ],
     "koordinat": {
       "lat": 40.98614,
@@ -140,7 +88,8 @@
         ]
       }
     ],
-    "yayinda": true
+    "yayinda": true,
+    "bolumOzet": "38 bağımsız bölüm (36 daire, 2 dükkan)"
   },
   {
     "id": "guncel-hurriyet-bostanci",
@@ -150,14 +99,14 @@
     "adres": "Eminalipaşa Caddesi No:124",
     "ada": "163",
     "parsel": "717",
-    "asama": "Proje Aşamasında",
+    "asama": "Ruhsat aşamasında",
     "tahminiTeslim": "Mart 2028",
     "bagimsizBolum": 32,
     "insaatM2": 3500,
-    "aciklama": "Bostancı Mahallesi Eminalipaşa Caddesi'nde 32 bağımsız bölümlü konut projesi. İnşaat Mart 2027'de başlaması planlanmaktadır.",
+    "aciklama": "Bostancı Mahallesi Eminalipaşa Caddesi'nde 28 konut ve 4 ticari üniteden oluşan konut projesi.",
     "fotograflar": [
-      "/images/projeler/guncel-hurriyet-bostanci/foto-1.jpg",
-      "/images/projeler/guncel-hurriyet-bostanci/foto-2.jpg"
+      "/images/projeler/guncel-hurriyet-bostanci/hurriyet-capraz.webp",
+      "/images/projeler/guncel-hurriyet-bostanci/hurriyet-on-cephe.webp"
     ],
     "koordinat": {
       "lat": 40.9562195,
@@ -228,6 +177,62 @@
         ]
       }
     ],
+    "yayinda": true,
+    "bolumOzet": "28 konut, 4 ticari ünite"
+  },
+  {
+    "id": "guncel-kosem-fenerbahce",
+    "ad": "Köşem Apartmanı",
+    "ilce": "Kadıköy",
+    "mahalle": "Fenerbahçe",
+    "adres": "Op. Cemil Topuzlu Caddesi No:10",
+    "ada": "89",
+    "parsel": "2956",
+    "asama": "Oturum başladı",
+    "tahminiTeslim": "",
+    "bagimsizBolum": 15,
+    "insaatM2": 3200,
+    "aciklama": "Fenerbahçe Mahallesi'nde Op. Cemil Topuzlu Caddesi üzerinde 15 bağımsız bölümlü konut projesi. Oturum başladı.",
+    "fotograflar": [
+      "/images/projeler/guncel-kosem-fenerbahce/foto-6.webp",
+      "/images/projeler/guncel-kosem-fenerbahce/foto-1.webp",
+      "/images/projeler/guncel-kosem-fenerbahce/foto-2.webp",
+      "/images/projeler/guncel-kosem-fenerbahce/foto-3.webp",
+      "/images/projeler/guncel-kosem-fenerbahce/foto-4.webp",
+      "/images/projeler/guncel-kosem-fenerbahce/foto-5.webp"
+    ],
+    "koordinat": {
+      "lat": 40.9734206,
+      "lng": 29.0484108
+    },
+    "yayinda": true
+  },
+  {
+    "id": "guncel-cinar-goztepe",
+    "ad": "Çınar Apartmanı",
+    "ilce": "Kadıköy",
+    "mahalle": "Göztepe",
+    "adres": "Cezmi Or Sokak No:19",
+    "ada": "151",
+    "parsel": "421",
+    "asama": "Oturum başladı",
+    "tahminiTeslim": "",
+    "bagimsizBolum": 28,
+    "insaatM2": 3800,
+    "aciklama": "Göztepe Mahallesi Cezmi Or Sokak'ta 28 bağımsız bölümlü, modern cephe tasarımlı konut projesi. Oturum başladı.",
+    "fotograflar": [
+      "/images/projeler/guncel-cinar-goztepe/foto-7.webp",
+      "/images/projeler/guncel-cinar-goztepe/foto-4.webp",
+      "/images/projeler/guncel-cinar-goztepe/foto-2.webp",
+      "/images/projeler/guncel-cinar-goztepe/foto-3.webp",
+      "/images/projeler/guncel-cinar-goztepe/foto-5.webp",
+      "/images/projeler/guncel-cinar-goztepe/foto-6.webp",
+      "/images/projeler/guncel-cinar-goztepe/foto-1.webp"
+    ],
+    "koordinat": {
+      "lat": 40.9764108,
+      "lng": 29.0561046
+    },
     "yayinda": true
   }
 ]

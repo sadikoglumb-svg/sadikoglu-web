@@ -9,27 +9,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Lacivert / altın / taş paleti
         navy: {
-          DEFAULT: "#1B2F4E",
-          light: "#243f66",
-          dark: "#122038",
+          DEFAULT: "#000B3B",
+          light: "#1D284C",
+          dark: "#000830",
         },
         dark: {
-          DEFAULT: "#0D1B2A",
-          mid:    "#152233",
-          border: "#1E3A5F",
+          DEFAULT: "#000B3B",
+          mid: "#1D284C",
+          border: "#2E3A63",
         },
         gold: {
-          DEFAULT: "#C9A847",
-          light: "#E8D48B",
-          dark: "#a88830",
+          DEFAULT: "#C8A000",
+          light: "#DDB92B",
+          dark: "#A68500",
         },
-        offwhite: "#F5F0E8",
-        muted: "#8A9BB0",
+        stone: {
+          DEFAULT: "#F9F6ED",
+          line: "#D9D2BC",
+          card: "#EDE8D8",
+        },
+        ink: {
+          DEFAULT: "#0E1020",
+          soft: "#3A3E4E",
+          muted: "#4A4E5E",
+        },
+        offwhite: "#F9F6ED",
+        muted: "#B9BDCC",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        serif: ["Playfair Display", "Georgia", "serif"],
+        sans: ["Poppins", "system-ui", "sans-serif"],
+        serif: ["Poppins", "system-ui", "sans-serif"],
+        label: ["Arimo", "Arial", "sans-serif"],
       },
     },
   },

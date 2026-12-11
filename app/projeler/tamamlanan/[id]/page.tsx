@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin, Building2, ArrowLeft, Home } from "lucide-react";
-import { getTamamlananProjeler } from "@/lib/projects";
+import { getTamamlananProjeler, projeAdi, semt, temizle, m2 } from "@/lib/projects";
 
 export async function generateStaticParams() {
   const projeler = getTamamlananProjeler();
@@ -10,12 +10,26 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: { id: string } }) {
-  const projeler = getTamamlananProjeler();
-  const proje = projeler.find((p) => p.id === params.id);
+  const proje = getTamamlananProjeler().find((p) => p.id === params.id);
   if (!proje) return {};
+  const ad = projeAdi(proje);
+  const yer = semt(proje);
+  const yil = proje.iskanTarihi?.split("-")[0];
+  const title = `${ad}, ${yer}${yil ? ` (${yil})` : ""} | Sadıkoğlu İnşaat`;
+  const description = `${ad}: ${temizle(proje.ad)}, ${temizle(proje.adres)}. ${proje.bagimsizBolum} bağımsız bölüm, ${m2(proje.insaatM2)} m² inşaat alanı${yil ? `, ${yil}` : ""}. Sadıkoğlu İnşaat referans projesi.`;
+  const url = `/projeler/tamamlanan/${proje.id}`;
+  const kapak = proje.fotograflar[0];
   return {
-    title: `${proje.ad} | Tamamlanan Projeler | Sadıkoğlu İnşaat`,
-    description: `${proje.adres} — ${proje.bagimsizBolum} bağımsız bölüm, ${proje.insaatM2.toLocaleString("tr-TR")} m² inşaat alanı. Sadıkoğlu İnşaat referans projesi.`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "website",
+      images: kapak ? [{ url: kapak, alt: `${ad}, ${yer}` }] : undefined,
+    },
   };
 }
 
@@ -39,13 +53,15 @@ export default function TamamlananProjeDetay({ params }: { params: { id: string 
   const digerFotograflar = proje.fotograflar.slice(1);
 
   // Adres araması olarak embed — koordinat yerine adres string kullan (daha doğru)
+  const ad = projeAdi(proje);
+  const altMetin = `${ad}, ${semt(proje)}`;
   const mapQuery = encodeURIComponent(`${proje.ad}, ${proje.adres}, İstanbul`);
   const mapSrc = `https://maps.google.com/maps?q=${mapQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
   const specs = [
-    { label: "Konum", value: proje.adres },
+    { label: "Adres", value: `${temizle(proje.ad)}, ${temizle(proje.adres)}` },
     { label: "Bağımsız Bölüm", value: `${proje.bagimsizBolum} adet` },
-    { label: "İnşaat Alanı", value: `${proje.insaatM2.toLocaleString("tr-TR")} m²` },
+    { label: "İnşaat Alanı", value: `${m2(proje.insaatM2)} m²` },
     { label: "İnşaat Başlangıcı", value: formatTarih(proje.baslangicTarihi) },
     { label: "İskan Tarihi", value: formatTarih(proje.iskanTarihi) },
   ];
@@ -54,30 +70,30 @@ export default function TamamlananProjeDetay({ params }: { params: { id: string 
     <div className="bg-dark min-h-screen">
 
       {/* ── Breadcrumb ──────────────────────────────────── */}
-      <div className="pt-24 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pt-8 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 text-xs text-muted">
           <Link href="/" className="hover:text-gold transition-colors flex items-center gap-1">
             <Home size={11} /> Ana Sayfa
           </Link>
           <span>/</span>
-          <Link href="/projeler/tamamlanan" className="hover:text-gold transition-colors">
-            Tamamlanan Projeler
+          <Link href="/projeler" className="hover:text-gold transition-colors">
+            Projelerimiz
           </Link>
           <span>/</span>
-          <span className="text-offwhite/50 truncate max-w-[200px]">{proje.ad}</span>
+          <span className="text-offwhite/50 truncate max-w-[200px]">{ad}</span>
         </div>
       </div>
 
       {/* ── HERO SPLIT ──────────────────────────────────── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 rounded-2xl overflow-hidden border border-dark-border min-h-[560px]">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 rounded-sm overflow-hidden border border-dark-border min-h-[560px]">
 
           {/* Sol: Ana Fotoğraf */}
           <div className="lg:col-span-3 relative bg-dark-border min-h-[300px] lg:min-h-0">
             {anaFotograf ? (
               <Image
                 src={anaFotograf}
-                alt={proje.ad}
+                alt={altMetin}
                 fill
                 className="object-cover"
                 priority
@@ -103,8 +119,8 @@ export default function TamamlananProjeDetay({ params }: { params: { id: string 
 
             {/* Proje Adı */}
             <div>
-              <h1 className="font-serif text-2xl sm:text-3xl text-offwhite font-bold leading-snug mb-3">
-                {proje.ad}
+              <h1 className="text-2xl sm:text-3xl text-offwhite font-light leading-snug mb-3">
+                {ad}
               </h1>
               <div className="w-10 h-px bg-gold/50" />
             </div>
@@ -112,25 +128,25 @@ export default function TamamlananProjeDetay({ params }: { params: { id: string 
             {/* Konum */}
             <div className="flex items-start gap-2 text-muted text-sm">
               <MapPin size={14} className="text-gold mt-0.5 shrink-0" />
-              <span>{proje.adres}</span>
+              <span>{temizle(proje.ad)}, {temizle(proje.adres)}</span>
             </div>
 
             {/* Hızlı sayılar */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-dark border border-dark-border rounded-xl p-4">
-                <p className="font-serif text-2xl font-bold text-offwhite">{proje.bagimsizBolum}</p>
+              <div className="bg-dark border border-dark-border rounded-sm p-4">
+                <p className="text-2xl font-light text-offwhite">{proje.bagimsizBolum}</p>
                 <p className="text-muted text-xs mt-1 uppercase tracking-wide">Bağımsız Bölüm</p>
               </div>
-              <div className="bg-dark border border-dark-border rounded-xl p-4">
-                <p className="font-serif text-2xl font-bold text-offwhite">
-                  {proje.insaatM2.toLocaleString("tr-TR")}
+              <div className="bg-dark border border-dark-border rounded-sm p-4">
+                <p className="text-2xl font-light text-offwhite">
+                  {m2(proje.insaatM2)}
                 </p>
                 <p className="text-muted text-xs mt-1 uppercase tracking-wide">İnşaat m²</p>
               </div>
             </div>
 
             {/* Harita */}
-            <div className="flex-1 min-h-[200px] rounded-xl overflow-hidden border border-dark-border">
+            <div className="flex-1 min-h-[200px] rounded-sm overflow-hidden border border-dark-border">
               <iframe
                 src={mapSrc}
                 width="100%"
@@ -144,11 +160,11 @@ export default function TamamlananProjeDetay({ params }: { params: { id: string 
 
             {/* Geri Link */}
             <Link
-              href="/projeler/tamamlanan"
+              href="/projeler"
               className="flex items-center gap-2 text-muted hover:text-gold text-sm transition-colors group"
             >
               <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
-              Tüm tamamlanan projeler
+              Tüm projeler
             </Link>
           </div>
         </div>
@@ -194,10 +210,10 @@ export default function TamamlananProjeDetay({ params }: { params: { id: string 
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {digerFotograflar.map((foto, i) => (
-                <div key={i} className="relative aspect-[4/3] rounded-xl overflow-hidden bg-dark-border">
+                <div key={i} className="relative aspect-[4/3] rounded-sm overflow-hidden bg-dark-border">
                   <Image
                     src={foto}
-                    alt={`${proje.ad} — Fotoğraf ${i + 2}`}
+                    alt={`${altMetin} — fotoğraf ${i + 2}`}
                     fill
                     className="object-cover hover:scale-105 transition-transform duration-700"
                   />
@@ -212,16 +228,15 @@ export default function TamamlananProjeDetay({ params }: { params: { id: string 
       <section className="py-20 border-t border-dark-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="section-label">Sıradaki Adım</span>
-          <h2 className="font-serif text-3xl md:text-4xl text-offwhite font-bold mb-4">
-            Arsanız İçin<br />
-            <span className="text-gold italic">Ücretsiz Değerleme</span>
+          <h2 className="text-3xl md:text-4xl text-offwhite font-light mb-4">
+            Binanız için teklif alın
           </h2>
           <div className="w-10 h-px bg-gold/50 mx-auto mb-6" />
           <p className="text-muted mb-8 max-w-lg mx-auto text-sm leading-relaxed">
-            Kadıköy'deki arsanız için kat karşılığı teklif almak ister misiniz?
+            Adresinizi ve ada/parsel bilginizi paylaşın, sizi arayalım.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/iletisim" className="btn-primary">
+            <Link href="/#iletisim" className="btn-primary">
               İletişim Formu
             </Link>
             <a

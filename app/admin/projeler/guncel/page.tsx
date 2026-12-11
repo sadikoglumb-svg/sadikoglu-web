@@ -5,15 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Plus, Edit, Trash2, Eye, EyeOff, ChevronLeft, Save, X, Upload } from "lucide-react";
 import type { GuncelProje } from "@/lib/projects";
+import { ASAMA_OPTIONS } from "@/lib/asama";
 
-const ASAMA_OPTIONS = [
-  "Temel Aşaması",
-  "Kaba İnşaat",
-  "Sıva / İnce İşler",
-  "İnce İşler",
-  "Bitmek Üzere",
-  "İskan Aşamasında",
-];
 
 const EMPTY_FORM: Partial<GuncelProje> = {
   ad: "",
@@ -69,7 +62,7 @@ export default function GuncelProjelerAdmin() {
   };
 
   const kaydet = async () => {
-    if (!form.ad || !form.asama || !form.tahminiTeslim) {
+    if (!form.ad || !form.asama) {
       alert("Proje adı, aşama ve teslim tarihi zorunludur.");
       return;
     }

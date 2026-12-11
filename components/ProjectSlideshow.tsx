@@ -1,4 +1,5 @@
 "use client";
+import { asamaClass } from "@/lib/asama";
 
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
@@ -6,14 +7,6 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, MapPin, Clock } from "lucide-react";
 import type { GuncelProje } from "@/lib/projects";
 
-const ASAMA_COLORS: Record<string, string> = {
-  "Temel Aşaması":    "bg-blue-100 text-blue-800",
-  "Kaba İnşaat":      "bg-orange-100 text-orange-800",
-  "İnce İşler":       "bg-yellow-100 text-yellow-800",
-  "Bitmek Üzere":     "bg-green-100 text-green-800",
-  "İskan Aşamasında": "bg-emerald-100 text-emerald-800",
-  "Proje Aşamasında": "bg-purple-100 text-purple-800",
-};
 
 interface Props {
   projeler: GuncelProje[];
@@ -64,13 +57,13 @@ export default function ProjectSlideshow({ projeler }: Props) {
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className={`absolute top-3 right-3 text-xs px-2.5 py-1 font-medium rounded-full ${ASAMA_COLORS[proje.asama] || "bg-gray-100 text-gray-700"}`}>
+                      <span className={`absolute top-3 right-3 text-xs px-2.5 py-1 font-medium rounded-full ${asamaClass(proje.asama)}`}>
                         {proje.asama}
                       </span>
                     </div>
                   ) : (
                     <div className="aspect-[4/3] bg-navy/5 flex items-center justify-center border-b border-gray-100 relative">
-                      <span className={`absolute top-3 right-3 text-xs px-2.5 py-1 font-medium rounded-full ${ASAMA_COLORS[proje.asama] || "bg-gray-100 text-gray-700"}`}>
+                      <span className={`absolute top-3 right-3 text-xs px-2.5 py-1 font-medium rounded-full ${asamaClass(proje.asama)}`}>
                         {proje.asama}
                       </span>
                     </div>

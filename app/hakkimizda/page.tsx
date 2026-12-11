@@ -3,9 +3,16 @@ import Link from "next/link";
 import { Award, Shield, Users, Building2, ArrowRight } from "lucide-react";
 
 export const metadata = {
-  title: "Hakkımızda | Kadıköy'de 60 Yıllık Müteahhit | Sadıkoğlu İnşaat",
+  title: "Hakkımızda | 1965'ten bu yana Kadıköy'de | Sadıkoğlu İnşaat",
   description:
-    "1965'ten bu yana Kadıköy'de kat karşılığı inşaat. Mehmet Sadıkoğlu'nun kurduğu firma, üçüncü nesille 120+ projeyi tamamladı.",
+    "1965'ten bu yana Kadıköy'de kat karşılığı inşaat. Mehmet Sadıkoğlu'nun kurduğu firma, üçüncü nesille 90+ projeyi tamamladı.",
+  alternates: { canonical: "/hakkimizda" },
+  openGraph: {
+    title: "Hakkımızda | Sadıkoğlu İnşaat",
+    description: "1965'ten bu yana Kadıköy'de konut inşa ediyoruz. 90+ tamamlanan proje.",
+    url: "/hakkimizda",
+    images: [{ url: "/images/projeler/fenerbahce-apt-69/doga-palas-cephe.webp", alt: "Doğa Palas, Fenerbahçe" }],
+  },
 };
 
 const degerler = [
@@ -44,15 +51,9 @@ const zaman_cizelgesi = [
   },
   {
     yil: "1965",
-    baslik: "Bağdat Caddesi'nde Kuruluş",
-    aciklama:
-      "Mehmet Sadıkoğlu, kardeşleriyle birlikte Bağdat Caddesi'nde ilk inşaatlarını yapar. Kadıköy'de bir ailenin inşaat serüveni başlar.",
-  },
-  {
-    yil: "1985",
     baslik: "Sadıkoğlu İnşaat'ın Kuruluşu",
     aciklama:
-      "Kendi firmasını kuran Mehmet Sadıkoğlu, Kadıköy'de kendi adıyla yoluna devam eder ve bölgenin güvenilir müteahhidi olarak anılmaya başlar.",
+      "Mehmet Sadıkoğlu, kardeşleriyle birlikte Bağdat Caddesi'nde ilk inşaatlarını yapar. Kadıköy'de bir ailenin inşaat serüveni başlar.",
   },
   {
     yil: "Bugün",
@@ -67,7 +68,7 @@ export default function HakkimizdaPage() {
     <div className="bg-dark min-h-screen">
 
       {/* ── HEADER ──────────────────────────────────────── */}
-      <section className="relative pt-32 pb-20 overflow-hidden border-b border-dark-border">
+      <section className="relative pt-16 pb-20 overflow-hidden border-b border-dark-border">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{ background: "radial-gradient(ellipse at 20% 60%, rgba(201,168,71,0.07) 0%, transparent 60%)" }}
@@ -77,22 +78,22 @@ export default function HakkimizdaPage() {
             {/* Sol metin */}
             <div>
               <span className="section-label">Biz Kimiz?</span>
-              <h1 className="font-serif text-5xl md:text-6xl text-offwhite font-bold leading-[1.05] mb-6">
+              <h1 className="text-5xl md:text-6xl text-offwhite font-light leading-[1.05] mb-6">
                 Üç Neslin<br />
-                <span className="text-gold italic">Emekle Büyüttüğü</span><br />
+                <span className="text-gold">Emekle Büyüttüğü</span><br />
                 Bir Marka
               </h1>
               <div className="gold-divider" />
               <p className="text-muted leading-relaxed mt-6 font-light max-w-lg">
                 Sadıkoğlu İnşaat'ın hikâyesi, 1945 yılında bir gencin
                 Trabzon'dan İstanbul'a adım atmasıyla başlar. O günden bu yana
-                Kadıköy'de 120'nin üzerinde inşaat tamamlandı.
+                Kadıköy'de 90'ın üzerinde bina teslim edildi.
               </p>
               <div className="flex flex-wrap gap-4 mt-8">
-                <Link href="/projeler/tamamlanan" className="btn-primary">
+                <Link href="/projeler" className="btn-primary">
                   Tamamlanan Projeler <ArrowRight size={15} />
                 </Link>
-                <Link href="/iletisim" className="btn-outline">
+                <Link href="/#iletisim" className="btn-outline">
                   İletişime Geçin
                 </Link>
               </div>
@@ -103,12 +104,12 @@ export default function HakkimizdaPage() {
               {[
                 { value: "1965", label: "Kuruluş Yılı", sub: "Bağdat Caddesi" },
                 { value: "60+",  label: "Yıllık Deneyim", sub: "Aralıksız faaliyet" },
-                { value: "120+", label: "Tamamlanan Proje", sub: "Kadıköy ve çevresi" },
+                { value: "90+", label: "Tamamlanan Proje", sub: "Kadıköy ve çevresi" },
                 { value: "3.",   label: "Nesil", sub: "Aile şirketi" },
               ].map(({ value, label, sub }) => (
                 <div key={label} className="stat-card group">
                   <div className="absolute left-0 top-4 bottom-4 w-0.5 bg-gold/50 rounded-full" />
-                  <p className="font-serif text-3xl md:text-4xl font-bold text-offwhite mb-1 group-hover:text-gold transition-colors duration-300">
+                  <p className="text-3xl md:text-4xl font-light text-offwhite mb-1 group-hover:text-gold transition-colors duration-300">
                     {value}
                   </p>
                   <p className="text-offwhite/80 text-sm font-medium">{label}</p>
@@ -125,7 +126,7 @@ export default function HakkimizdaPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Logo kutusu */}
-            <div className="flex items-center justify-center bg-dark border border-dark-border rounded-2xl p-16 min-h-[320px]">
+            <div className="flex items-center justify-center bg-dark border border-dark-border rounded-sm p-16 min-h-[320px]">
               <Image
                 src="/logo-light.png"
                 alt="Sadıkoğlu İnşaat"
@@ -150,9 +151,8 @@ export default function HakkimizdaPage() {
                   Kadıköy ile kurulan bu derin bağ, o günden bu yana hiç kopmaz.
                 </p>
                 <p>
-                  1985 yılında kendi firmasını kuran Mehmet Sadıkoğlu, bugüne
-                  kadar Kadıköy'ün dört bir yanında{" "}
-                  <span className="text-offwhite font-medium">120'nin üzerinde inşaat</span>{" "}
+                  O günden bu yana Kadıköy'ün dört bir yanında{" "}
+                  <span className="text-offwhite font-medium">90'ın üzerinde bina</span>{" "}
                   tamamlar. Her projede aynı ilke: arsa sahibine söz verilirse
                   o söz tutulur.
                 </p>
@@ -190,15 +190,15 @@ export default function HakkimizdaPage() {
 
                   {/* Yıl çemberi (sabit w-12, çizgi üzerinde) */}
                   <div className="shrink-0 w-12 h-12 rounded-full bg-dark border-2 border-gold flex items-center justify-center z-10">
-                    <span className="font-serif text-gold font-bold text-[10px] text-center leading-tight px-1">
+                    <span className="text-gold font-bold text-[10px] text-center leading-tight px-1">
                       {yil}
                     </span>
                   </div>
 
                   {/* Kart — her zaman sağda */}
                   <div className="flex-1 pb-2">
-                    <div className="bg-dark-mid border border-dark-border rounded-xl p-6 hover:border-gold/30 transition-colors duration-300">
-                      <h3 className="font-serif text-lg font-bold text-offwhite mb-2">{baslik}</h3>
+                    <div className="bg-dark-mid border border-dark-border rounded-sm p-6 hover:border-gold/30 transition-colors duration-300">
+                      <h3 className="text-lg font-light text-offwhite mb-2">{baslik}</h3>
                       <p className="text-muted text-sm leading-relaxed">{aciklama}</p>
                     </div>
                   </div>
@@ -223,12 +223,12 @@ export default function HakkimizdaPage() {
             {degerler.map(({ icon: Icon, baslik, aciklama }) => (
               <div
                 key={baslik}
-                className="bg-dark border border-dark-border rounded-xl p-7 hover:border-gold/40 transition-all duration-300 group hover:shadow-xl hover:shadow-gold/5"
+                className="bg-dark border border-dark-border rounded-sm p-7 hover:border-gold/40 transition-all duration-300 group hover:shadow-xl hover:shadow-gold/5"
               >
                 <div className="w-11 h-11 bg-gold/10 rounded-lg flex items-center justify-center mb-5 group-hover:bg-gold/20 transition-colors">
                   <Icon size={22} className="text-gold" />
                 </div>
-                <h3 className="font-serif text-lg font-bold text-offwhite mb-3 group-hover:text-gold transition-colors">
+                <h3 className="text-lg font-light text-offwhite mb-3 group-hover:text-gold transition-colors">
                   {baslik}
                 </h3>
                 <p className="text-muted text-sm leading-relaxed">{aciklama}</p>
@@ -246,19 +246,19 @@ export default function HakkimizdaPage() {
         />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="section-label">Sıradaki Adım</span>
-          <h2 className="font-serif text-4xl md:text-5xl text-offwhite font-bold mb-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl text-offwhite font-light mb-6 leading-tight">
             Tamamlanan Projelerimizi<br />
-            <span className="text-gold italic">İnceleyin</span>
+            <span className="text-gold">İnceleyin</span>
           </h2>
           <div className="w-12 h-px bg-gold/50 mx-auto mb-8" />
           <p className="text-muted text-lg mb-10 max-w-xl mx-auto font-light">
-            120'nin üzerinde tamamlanmış projemizi inceleyin, referanslarımızı görün.
+            90'ın üzerinde tamamlanmış projemizi inceleyin, referanslarımızı görün.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/projeler/tamamlanan" className="btn-primary">
+            <Link href="/projeler" className="btn-primary">
               Tamamlanan Projeler <ArrowRight size={15} />
             </Link>
-            <Link href="/iletisim" className="btn-ghost">
+            <Link href="/#iletisim" className="btn-ghost">
               Bize Ulaşın
             </Link>
           </div>

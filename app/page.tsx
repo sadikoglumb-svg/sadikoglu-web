@@ -1,248 +1,216 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Clock, Building2 } from "lucide-react";
-import { getGuncelProjeler } from "@/lib/projects";
+import { getGuncelProjeler, getTamamlananProjeler, projeAdi, semt, ADRES, EPOSTA, FIRMA, SITE_URL, TELEFON } from "@/lib/projects";
+import ContactForm from "@/components/ContactForm";
 
-const ASAMA_COLORS: Record<string, string> = {
-  "Temel Aşaması":    "bg-blue-900/60 text-blue-300 border-blue-700",
-  "Kaba İnşaat":      "bg-orange-900/60 text-orange-300 border-orange-700",
-  "İnce İşler":       "bg-yellow-900/60 text-yellow-300 border-yellow-700",
-  "Bitmek Üzere":     "bg-green-900/60 text-green-300 border-green-700",
-  "İskan Aşamasında": "bg-emerald-900/60 text-emerald-300 border-emerald-700",
-  "Proje Aşamasında": "bg-purple-900/60 text-purple-300 border-purple-700",
+// Ana sayfadaki referans kartları (fotoğraflı projeler)
+const REFERANS_SIRASI = [
+  "fenerbahce-apt-81",   // Kale
+  "fenerbahce-apt-69",   // Doğa Palas
+  "goztepe-apt-80",      // Öymen
+  "fenerbahce-apt-66",   // Dalyankoru
+  "fenerbahce-apt-77",   // Emek
+  "suadiye-apt-72",      // Dekay
+];
+
+const RAKAMLAR = [
+  { deger: "90+", etiket: "Tamamlanan proje" },
+  { deger: "260.641 m²", etiket: "İnşaat alanı" },
+  { deger: "1.478", etiket: "Bağımsız bölüm" },
+  { deger: "1965", etiket: "Kuruluş" },
+];
+
+const ADIMLAR = [
+  {
+    no: "01",
+    baslik: "Önce binanızı inceliyoruz",
+    metin: "Ada, parsel ve imar durumunu çıkarıyor, arsanızda nasıl bir bina yapılabileceğini gösteriyoruz.",
+  },
+  {
+    no: "02",
+    baslik: "Teklif ve paylaşım şeması",
+    metin: "Daire dağılımını kat kat gösteren paylaşım şemasıyla yazılı teklifimizi sunuyoruz.",
+  },
+  {
+    no: "03",
+    baslik: "Ruhsattan iskana",
+    metin: "Sözleşmeden sonra ruhsat, inşaat ve iskan işlerini biz yürütüyor, dairenizi anahtar teslim veriyoruz.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "GeneralContractor"],
+  "@id": `${SITE_URL}/#firma`,
+  name: FIRMA,
+  description: "1965'ten bu yana Kadıköy'de kat karşılığı ve kentsel dönüşüm ile konut inşa ediyoruz.",
+  url: SITE_URL,
+  image: `${SITE_URL}/images/hero-bg.webp`,
+  logo: `${SITE_URL}/logo.png`,
+  telephone: "+90-533-785-61-61",
+  email: EPOSTA,
+  foundingDate: "1965",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Feneryolu Mh. Bağdat Cd. No: 141/8",
+    addressLocality: "Kadıköy",
+    addressRegion: "İstanbul",
+    addressCountry: "TR",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 40.9719, longitude: 29.0563 },
+  sameAs: ["https://instagram.com/sadikoglu1965"],
+  areaServed: { "@type": "City", name: "Kadıköy, İstanbul" },
 };
 
 export default function AnaSayfa() {
-  const guncelProjeler = getGuncelProjeler().filter((p) => p.yayinda);
+  const guncel = getGuncelProjeler().filter((p) => p.yayinda);
+  const tamamlanan = getTamamlananProjeler();
+  const referanslar = REFERANS_SIRASI
+    .map((id) => tamamlanan.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => !!p && p.fotograflar.length > 0);
 
   return (
-    <div className="bg-dark">
+    <div className="bg-white text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* ── HERO: Tam Ekran Bina Fotoğrafı ──────────────────── */}
-      <section className="relative min-h-screen flex items-end overflow-hidden">
-
-        {/* Background photo */}
-        <div className="absolute inset-0">
-          <Image
-            src="/images/hero-bg.jpg"
-            alt="Sadıkoğlu İnşaat — Fenerbahçe"
-            fill
-            className="object-cover"
-            priority
-          />
-          {/* Dark gradient: transparent top → dark bottom */}
-          <div className="absolute inset-0"
-            style={{
-              background: "linear-gradient(to bottom, rgba(13,27,42,0.35) 0%, rgba(13,27,42,0.55) 50%, rgba(13,27,42,0.95) 100%)"
-            }}
-          />
-        </div>
-
-        {/* Content — bottom aligned like Sena */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-40">
-          <span className="section-label">Kadıköy · İstanbul · Est. 1965</span>
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-offwhite font-bold leading-[1.05] tracking-tight mb-6 max-w-3xl">
-            Kadıköy'de<br />
-            <span className="text-gold italic">60 Yıllık</span><br />
-            Güven
-          </h1>
-          <div className="w-16 h-px bg-gold/50 mb-8" />
-          <p className="text-offwhite/60 text-lg max-w-xl mb-10 font-light leading-relaxed">
-            1965'ten bu yana İstanbul'un köklü müteahhitlik firması.
-            120'nin üzerinde tamamlanan proje.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/projeler/guncel" className="btn-primary">
-              Projelerimizi İnceleyin <ArrowRight size={15} />
-            </Link>
-            <Link href="/iletisim" className="btn-outline">
-              Bize Ulaşın
-            </Link>
+      {/* ── GİRİŞ ─────────────────────────────────────────── */}
+      <section className="relative min-h-[640px] md:min-h-[860px] flex items-end overflow-hidden">
+        <Image src="/images/hero-bg.webp" alt="Sadıkoğlu İnşaat, Fenerbahçe" fill priority sizes="100vw" className="object-cover object-[center_75%] md:object-[center_40%]" />
+        <div className="relative w-full bg-dark serit-ust pt-24 md:pt-32 pb-14 md:pb-16">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-5">
+            <div className="ust-baslik text-gold">Kadıköy · Kat karşılığı · Kentsel dönüşüm</div>
+            <h1 className="text-[38px] leading-[1.1] md:text-[64px] md:leading-[1.08] font-light text-white max-w-[900px]">
+              1965&apos;ten bu yana Kadıköy&apos;de konut inşa ediyoruz.
+            </h1>
+            <p className="text-[17px] md:text-[19px] leading-relaxed text-[#D5D8E3] max-w-[640px]">
+              Fenerbahçe, Feneryolu, Göztepe, Suadiye ve Bostancı&apos;da 90+ bina teslim ettik. Binanızı birlikte inceleyelim.
+            </p>
+            <div className="flex flex-wrap gap-3 mt-2">
+              <Link href="#iletisim" className="btn-primary text-base">Teklif İste</Link>
+              <Link href="#projeler" className="btn-outline text-base">Projeleri İncele</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── STATS ────────────────────────────────────────────── */}
-      <section className="border-y border-dark-border bg-dark-mid">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-3 divide-x divide-dark-border">
-            {[
-              { value: "60+",     label: "Yıllık Deneyim",    sub: "1965'ten bu yana" },
-              { value: "120+",    label: "Tamamlanan Proje",  sub: "Kadıköy ve çevresi" },
-              { value: "Kadıköy", label: "Bölge Uzmanlığı",   sub: "3. nesil müteahhit" },
-            ].map(({ value, label, sub }) => (
-              <div key={label} className="flex flex-col items-center py-10 px-4 text-center group">
-                <p className="font-serif text-4xl md:text-5xl font-bold text-gold mb-2 group-hover:scale-105 transition-transform duration-300">
-                  {value}
-                </p>
-                <p className="text-offwhite font-medium text-sm mb-1">{label}</p>
-                <p className="text-muted text-xs">{sub}</p>
+      {/* ── RAKAM ŞERİDİ ──────────────────────────────────── */}
+      <section className="bg-dark border-t border-dark-mid">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-10 pb-14 grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {RAKAMLAR.map((r) => (
+            <div key={r.etiket}>
+              <div className="text-[26px] sm:text-[40px] lg:text-[48px] leading-tight text-white font-light">{r.deger}</div>
+              <div className="ust-baslik text-gold mt-1.5">{r.etiket}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── GÜNCEL PROJELER ───────────────────────────────── */}
+      <section id="projeler" className="scroll-mt-20 max-w-[1200px] mx-auto px-4 sm:px-6 pt-24 md:pt-28 pb-20 md:pb-24">
+        <div className="ust-baslik text-dark-mid">Devam eden projelerimiz</div>
+        <h2 className="mt-3 text-3xl md:text-[44px] font-light text-dark">Güncel Projelerimiz</h2>
+        <div className="w-12 h-[3px] bg-gold mt-5 mb-12" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {guncel.map((p) => {
+            const bilgi = [
+              `${p.mahalle}, ${p.ilce}`,
+              p.bolumOzet ?? (p.bagimsizBolum ? `${p.bagimsizBolum} bağımsız bölüm` : null),
+              p.tahminiTeslim ? `Teslim ${p.tahminiTeslim}` : null,
+            ].filter(Boolean).join(" · ");
+            return (
+              <Link key={p.id} href={`/projeler/guncel/${p.id}`} className="group block">
+                <div className="relative aspect-[4/5] overflow-hidden bg-stone">
+                  {p.fotograflar[0] && (
+                    <Image
+                      src={p.fotograflar[0]}
+                      alt={`${p.ad}, ${p.mahalle}`}
+                      fill
+                      sizes="(min-width:1024px) 280px, (min-width:640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  )}
+                  <span className={`absolute left-4 top-4 ust-baslik !text-[11px] px-2.5 py-1.5 rounded-sm ${p.asama === "Oturum başladı" ? "bg-white text-dark" : "bg-gold text-dark"}`}>
+                    {p.asama}
+                  </span>
+                </div>
+                <h3 className="mt-4 mb-1 text-[22px] font-normal text-dark group-hover:text-dark-mid">{p.ad}</h3>
+                <p className="text-[15px] text-ink-muted">{bilgi}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── ÜÇ ADIM ───────────────────────────────────────── */}
+      <section id="kat-karsiligi" className="scroll-mt-20 bg-stone">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 md:py-24">
+          <div className="ust-baslik text-dark-mid">Kat karşılığı süreci</div>
+          <h2 className="mt-3 text-3xl md:text-[44px] font-light text-dark">Üç adımda yeni binanız</h2>
+          <div className="w-12 h-[3px] bg-gold mt-5 mb-12" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ADIMLAR.map((a) => (
+              <div key={a.no} className="bg-white border border-stone-card px-7 py-9 md:px-8">
+                <div className="text-[56px] leading-none text-gold font-light">{a.no}</div>
+                <h3 className="mt-6 mb-2.5 text-[22px] font-normal text-dark">{a.baslik}</h3>
+                <p className="text-base leading-relaxed text-ink-soft">{a.metin}</p>
               </div>
             ))}
           </div>
+          <div className="mt-10">
+            <Link href="#iletisim" className="btn-navy text-base">Binam için teklif iste</Link>
+          </div>
         </div>
       </section>
 
-      {/* ── GÜNCEL PROJELER — Dikey Grid ─────────────────────── */}
-      <section className="py-24 bg-dark">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-            <div>
-              <span className="section-label">Devam Eden Çalışmalarımız</span>
-              <h2 className="section-title">Güncel Projelerimiz</h2>
-              <div className="gold-divider" />
-            </div>
-            <Link
-              href="/projeler/guncel"
-              className="text-gold hover:text-gold-light text-sm font-medium flex items-center gap-2 transition-colors group whitespace-nowrap"
-            >
-              Tüm projeleri gör
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+      {/* ── REFERANSLAR ───────────────────────────────────── */}
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20 md:py-24">
+        <div className="ust-baslik text-dark-mid">Tamamlanan projelerimiz</div>
+        <h2 className="mt-3 text-3xl md:text-[44px] font-light text-dark">Referanslarımız</h2>
+        <div className="w-12 h-[3px] bg-gold mt-5 mb-12" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {referanslar.map((p) => (
+            <Link key={p.id} href={`/projeler/tamamlanan/${p.id}`} className="group block">
+              <div className="relative aspect-[3/2] overflow-hidden bg-stone">
+                <Image
+                  src={p.fotograflar[0]}
+                  alt={`${projeAdi(p)}, ${semt(p)}`}
+                  fill
+                  loading="lazy"
+                  sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="pt-3.5 pb-3 border-b-2 border-dark text-[17px] text-dark">
+                {projeAdi(p)} <span className="text-ink-muted">· {semt(p)} · {p.iskanTarihi.split("-")[0]}</span>
+              </div>
             </Link>
-          </div>
-
-          {/* Dikey liste */}
-          <div className="flex flex-col gap-5">
-            {guncelProjeler.map((proje) => (
-              <Link
-                key={proje.id}
-                href={`/projeler/guncel/${proje.id}`}
-                className="group flex flex-col sm:flex-row gap-0 bg-dark-mid border border-dark-border rounded-xl overflow-hidden hover:border-gold/40 transition-all duration-300 hover:shadow-2xl hover:shadow-gold/5"
-              >
-                {/* Fotoğraf */}
-                {proje.fotograflar.length > 0 ? (
-                  <div className="relative sm:w-72 shrink-0 aspect-[4/3] sm:aspect-auto overflow-hidden bg-dark-border">
-                    <Image
-                      src={proje.fotograflar[0]}
-                      alt={proje.ad}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <span className={`absolute top-3 left-3 text-xs px-2.5 py-1 border rounded-full font-medium backdrop-blur-sm ${ASAMA_COLORS[proje.asama] || "bg-dark/60 text-offwhite/70 border-dark-border"}`}>
-                      {proje.asama}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="sm:w-72 shrink-0 aspect-[4/3] sm:aspect-auto bg-dark-border flex items-center justify-center relative">
-                    <Building2 size={32} className="text-muted/30" />
-                    <span className={`absolute top-3 left-3 text-xs px-2.5 py-1 border rounded-full font-medium ${ASAMA_COLORS[proje.asama] || "bg-dark/60 text-offwhite/70 border-dark-border"}`}>
-                      {proje.asama}
-                    </span>
-                  </div>
-                )}
-
-                {/* Gold accent line */}
-                <div className="w-full sm:w-0.5 h-0.5 sm:h-auto bg-gold/30 group-hover:bg-gold/70 transition-colors duration-300 shrink-0" />
-
-                {/* İçerik */}
-                <div className="flex-1 p-6 sm:p-8 flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-serif text-xl sm:text-2xl text-offwhite font-bold group-hover:text-gold transition-colors duration-300 mb-4">
-                      {proje.ad}
-                    </h3>
-                    <div className="flex flex-wrap gap-5 text-sm text-muted">
-                      <span className="flex items-center gap-2">
-                        <MapPin size={13} className="text-gold shrink-0" />
-                        {proje.mahalle}, {proje.ilce}
-                      </span>
-                      <span className="flex items-center gap-2">
-                        <Clock size={13} className="text-gold shrink-0" />
-                        Teslim Tarihi: <strong className="text-offwhite/70">{proje.tahminiTeslim}</strong>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="text-gold text-xs font-medium uppercase tracking-wider">Detayları Gör</span>
-                    <ArrowRight size={16} className="text-gold group-hover:translate-x-1 transition-transform duration-300" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          ))}
+        </div>
+        <div className="mt-10">
+          <Link href="/projeler" className="btn-navy-outline text-base">Tüm projeleri gör</Link>
         </div>
       </section>
 
-      {/* ── HAKKIMIZDA TEASER ────────────────────────────────── */}
-      <section className="py-24 bg-dark-mid border-y border-dark-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div>
-              <span className="section-label">Biz Kimiz?</span>
-              <h2 className="section-title mb-5">
-                Kadıköy'ün<br />Köklü Müteahhidi
-              </h2>
-              <div className="gold-divider" />
-              <p className="text-muted mt-6 leading-relaxed font-light">
-                Mehmet Sadıkoğlu tarafından 1965 yılında kurulan firmamız,
-                altmış yılı aşkın deneyimiyle Kadıköy ve çevresinde kat
-                karşılığı inşaat alanında güvenilir çözümler sunmaktadır.
-              </p>
-              <p className="text-muted mt-4 leading-relaxed font-light">
-                Her projede arsa sahiplerimizin beklentilerini en yüksek
-                kalite standartlarıyla buluşturarak İstanbul'un siluetine
-                değer katan yapılar inşa ediyoruz.
-              </p>
-              <Link
-                href="/hakkimizda"
-                className="inline-flex items-center gap-2 mt-8 text-gold hover:text-gold-light font-medium text-sm transition-colors group"
-              >
-                Daha Fazla Bilgi
-                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { value: "90+",           label: "Tamamlanan Proje" },
-                { value: "60+",           label: "Yıl Deneyim" },
-                { value: "Kadıköy",       label: "Faaliyet Bölgesi" },
-                { value: "Kat Karşılığı", label: "Uzmanlık Alanı" },
-              ].map(({ value, label }) => (
-                <div key={label} className="stat-card group">
-                  <div className="absolute left-0 top-4 bottom-4 w-0.5 bg-gold/50 rounded-full" />
-                  <p className="font-serif text-2xl md:text-3xl font-bold text-offwhite mb-1 group-hover:text-gold transition-colors duration-300">
-                    {value}
-                  </p>
-                  <p className="text-muted text-xs font-medium uppercase tracking-wider">{label}</p>
-                </div>
-              ))}
+      {/* ── İLETİŞİM ──────────────────────────────────────── */}
+      <section id="iletisim" className="scroll-mt-20 bg-dark serit-ust">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-28 md:pt-36 pb-20 md:pb-24 flex flex-wrap gap-14">
+          <div className="flex-[1_1_360px] min-w-0 text-white">
+            <div className="ust-baslik text-gold">İletişim</div>
+            <h2 className="mt-3 mb-5 text-3xl md:text-[44px] leading-tight font-light">Binanız için teklif alın</h2>
+            <p className="mb-8 text-[17px] leading-relaxed text-[#D5D8E3]">
+              Adresinizi ve ada/parsel bilginizi paylaşın, sizi arayalım.
+            </p>
+            <div className="flex flex-col gap-3.5 text-base">
+              <a href="tel:+905337856161" className="hover:text-gold">{TELEFON}</a>
+              <a href={`mailto:${EPOSTA}`} className="hover:text-gold">{EPOSTA}</a>
+              <div>{ADRES}</div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── CTA ──────────────────────────────────────────────── */}
-      <section className="py-24 bg-dark relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse at center, rgba(201,168,71,0.07) 0%, transparent 65%)" }}
-        />
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="section-label">Fırsatınızı Değerlendirin</span>
-          <h2 className="font-serif text-4xl md:text-5xl text-offwhite font-bold mb-6 leading-tight">
-            Arsanız İçin<br />
-            <span className="text-gold italic">Ücretsiz Değerleme</span>
-          </h2>
-          <div className="w-12 h-px bg-gold/50 mx-auto mb-8" />
-          <p className="text-muted text-lg mb-10 max-w-xl mx-auto font-light leading-relaxed">
-            Kadıköy'deki arsanız için kat karşılığı teklif almak ister misiniz?
-            Uzmanlarımız sizi bilgilendirsin.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/iletisim" className="btn-primary">
-              İletişim Formu <ArrowRight size={15} />
-            </Link>
-            <a
-              href="https://wa.me/905337856161?text=Merhaba%2C%20arsam%20i%C3%A7in%20bilgi%20almak%20istiyorum."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost"
-            >
-              WhatsApp ile Yazın
-            </a>
+          <div className="flex-[1_1_440px] min-w-0 bg-white p-6 sm:p-9">
+            <ContactForm />
           </div>
         </div>
       </section>
-
     </div>
   );
 }

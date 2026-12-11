@@ -1,47 +1,66 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Arimo:wght@700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #0D1B2A;
-  --foreground: #F5F0E8;
+  --background: #000B3B;
+  --foreground: #F9F6ED;
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-weight: 300;
 }
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
+  /* Bölüm geçişlerindeki çapraz lacivert şerit */
+  .serit-ust { clip-path: polygon(0 64px, 100% 0, 100% 100%, 0 100%); }
+  .serit-alt { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), 0 100%); }
+  @media (max-width: 640px) {
+    .serit-ust { clip-path: polygon(0 32px, 100% 0, 100% 100%, 0 100%); }
+    .serit-alt { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), 0 100%); }
+  }
 }
 
 @layer components {
+  .ust-baslik {
+    @apply font-label font-bold uppercase text-[13px] tracking-[0.12em];
+  }
   .btn-primary {
-    @apply bg-gold hover:bg-gold-light text-dark font-semibold px-7 py-3.5 rounded-lg transition-all duration-200 inline-flex items-center gap-2 text-sm tracking-wide;
+    @apply bg-gold hover:bg-gold-light text-dark font-medium px-7 py-3.5 rounded-sm transition-all duration-200 inline-flex items-center gap-2 text-sm;
   }
   .btn-outline {
-    @apply border border-offwhite/40 text-offwhite hover:border-gold hover:text-gold font-medium px-7 py-3.5 rounded-lg transition-all duration-200 inline-flex items-center gap-2 text-sm tracking-wide;
+    @apply border border-offwhite/70 text-offwhite hover:border-gold hover:text-gold font-medium px-7 py-3.5 rounded-sm transition-all duration-200 inline-flex items-center gap-2 text-sm;
   }
   .btn-ghost {
-    @apply border border-gold/50 text-gold hover:bg-gold hover:text-dark font-medium px-7 py-3.5 rounded-lg transition-all duration-200 inline-flex items-center gap-2 text-sm tracking-wide;
+    @apply border border-gold/60 text-gold hover:bg-gold hover:text-dark font-medium px-7 py-3.5 rounded-sm transition-all duration-200 inline-flex items-center gap-2 text-sm;
+  }
+  .btn-navy {
+    @apply bg-dark hover:bg-dark-mid text-white font-medium px-7 py-3.5 rounded-sm transition-all duration-200 inline-flex items-center gap-2 text-sm;
+  }
+  .btn-navy-outline {
+    @apply border border-dark text-dark hover:bg-dark hover:text-white font-medium px-7 py-3.5 rounded-sm transition-all duration-200 inline-flex items-center gap-2 text-sm;
   }
   .section-title {
-    @apply font-serif text-3xl md:text-4xl text-offwhite font-bold;
+    @apply text-3xl md:text-[44px] md:leading-tight text-offwhite font-light;
   }
   .section-label {
-    @apply text-gold text-xs font-semibold uppercase tracking-[0.2em] mb-3 block;
+    @apply ust-baslik text-gold mb-3 block;
   }
   .gold-divider {
-    @apply w-12 h-px bg-gold/60 my-5;
+    @apply w-12 h-[3px] bg-gold my-5;
   }
   .card-dark {
-    @apply bg-dark-mid border border-dark-border rounded-xl overflow-hidden;
+    @apply bg-dark-mid border border-dark-border rounded-sm overflow-hidden;
   }
   .stat-card {
-    @apply bg-dark-mid border border-dark-border rounded-xl p-6 relative overflow-hidden;
+    @apply bg-dark-mid border border-dark-border rounded-sm p-6 relative overflow-hidden;
   }
 }
