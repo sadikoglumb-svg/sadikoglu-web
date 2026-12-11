@@ -15,8 +15,8 @@ const REFERANS_SIRASI = [
 
 const RAKAMLAR = [
   { deger: "90+", etiket: "Tamamlanan proje" },
-  { deger: "260.641 m²", etiket: "İnşaat alanı" },
-  { deger: "1.478", etiket: "Bağımsız bölüm" },
+  { deger: "250.000+ m²", etiket: "İnşaat alanı" },
+  { deger: "1.500+", etiket: "Bağımsız bölüm" },
   { deger: "1965", etiket: "Kuruluş" },
 ];
 
