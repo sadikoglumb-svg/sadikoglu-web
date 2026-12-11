@@ -95,7 +95,7 @@ export function m2(n?: number): string {
   return n.toLocaleString("tr-TR", { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
 }
 
-export const SITE_URL = "https://sadikoglu.com.tr";
+export const SITE_URL = "https://www.sadikoglu.com.tr";
 export const FIRMA = "Sadıkoğlu İnşaat";
 export const TELEFON = "0533 785 61 61";
 export const EPOSTA = "info@sadikoglu.com.tr";

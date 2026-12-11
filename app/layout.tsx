@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords:
     "sadıkoğlu inşaat, kadıköy müteahhit, kat karşılığı inşaat, kentsel dönüşüm kadıköy, fenerbahçe müteahhit, göztepe müteahhit, bostancı konut projesi",
-  metadataBase: new URL("https://sadikoglu.com.tr"),
+  metadataBase: new URL("https://www.sadikoglu.com.tr"),
   alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
