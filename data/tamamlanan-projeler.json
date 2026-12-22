@@ -1,5 +1,28 @@
 [
   {
+    "id": "fenerbahce-apt-kosem",
+    "ad": "Op. Cemil Topuzlu Cad. Köşem Apt. No:10",
+    "adres": "Fenerbahçe Mah., Kadıköy",
+    "isim": "Köşem Apartmanı",
+    "koordinat": {
+      "lat": 40.9734206,
+      "lng": 29.0484108
+    },
+    "baslangicTarihi": "2025-03",
+    "iskanTarihi": "2026-12-15",
+    "bagimsizBolum": 15,
+    "insaatM2": 3200,
+    "fotograflar": [
+      "/images/projeler/fenerbahce-apt-kosem/foto-6.webp",
+      "/images/projeler/fenerbahce-apt-kosem/kosem-giris.webp",
+      "/images/projeler/fenerbahce-apt-kosem/foto-1.webp",
+      "/images/projeler/fenerbahce-apt-kosem/foto-2.webp",
+      "/images/projeler/fenerbahce-apt-kosem/foto-3.webp",
+      "/images/projeler/fenerbahce-apt-kosem/foto-4.webp",
+      "/images/projeler/fenerbahce-apt-kosem/foto-5.webp"
+    ]
+  },
+  {
     "id": "kadikoy-apt-kumbaracilar",
     "ad": "Kumbaracılar Sok. No:2-4-6",
     "adres": "Kadıköy",

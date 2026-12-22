@@ -181,34 +181,6 @@
     "bolumOzet": "28 konut, 4 ticari ünite"
   },
   {
-    "id": "guncel-kosem-fenerbahce",
-    "ad": "Köşem Apartmanı",
-    "ilce": "Kadıköy",
-    "mahalle": "Fenerbahçe",
-    "adres": "Op. Cemil Topuzlu Caddesi No:10",
-    "ada": "89",
-    "parsel": "2956",
-    "asama": "Oturum başladı",
-    "tahminiTeslim": "",
-    "bagimsizBolum": 15,
-    "insaatM2": 3200,
-    "aciklama": "Fenerbahçe Mahallesi'nde Op. Cemil Topuzlu Caddesi üzerinde 15 bağımsız bölümlü konut projesi. Oturum başladı.",
-    "fotograflar": [
-      "/images/projeler/guncel-kosem-fenerbahce/foto-6.webp",
-      "/images/projeler/guncel-kosem-fenerbahce/kosem-giris.webp",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-1.webp",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-2.webp",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-3.webp",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-4.webp",
-      "/images/projeler/guncel-kosem-fenerbahce/foto-5.webp"
-    ],
-    "koordinat": {
-      "lat": 40.9734206,
-      "lng": 29.0484108
-    },
-    "yayinda": true
-  },
-  {
     "id": "guncel-cinar-goztepe",
     "ad": "Çınar Apartmanı",
     "ilce": "Kadıköy",
